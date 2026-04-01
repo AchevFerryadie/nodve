@@ -1,0 +1,9 @@
+{
+  "name": "nodve",
+  "version": "1.0.0",
+  "bin": {
+    "nodve": "./index.js"
+  },
+  "license": "ISC",
+  "type": "module"
+}
