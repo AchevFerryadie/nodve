@@ -5,5 +5,8 @@
     "nodve": "./index.js"
   },
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "yargs-parser": "^22.0.0"
+  }
 }

@@ -4,21 +4,32 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import parseArgs from "yargs-parser";
 
 /* ========================
    Setup
 ======================== */
 
-const argv = process.argv.slice(2);
-if (argv[0] === "." || !argv[0]) argv[0] = process.cwd();
-const PORT = argv[1] || process.env.PORT || 8000;
+const argv = parseArgs(process.argv.slice(2), {
+  boolean: [
+    "eruda",
+  ],
+});
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
 const assetsDir = path.join(__dirname, "assets");
-const bodyPrepend = `
+const serveDir = argv._[0] || process.cwd();
+const PORT = argv._[1] || process.env.PORT || 8000;
+
+let bodyPrepend;
+const injectEruda = `
   <script src="/__htmlserve__/js/eruda.js"></script>
   <script>eruda.init()</script>
 `;
+
+if (argv.eruda) bodyPrepend += injectEruda;
 
 function inject(content) {
   return content.toString()
@@ -109,21 +120,21 @@ const server = http.createServer((req, res) => {
 
   /* ===== Root route ===== */
   if (reqPath === "/") {
-    const indexPath = path.join(argv[0], "index.html");
+    const indexPath = path.join(serveDir, "index.html");
 
     if (fs.existsSync(indexPath)) {
       reqPath = "/index.html";
     } else {
-      const html = renderDirectoryIndex(argv[0], "/");
+      const html = renderDirectoryIndex(serveDir, "/");
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       return res.end(html);
     }
   }
 
-  const filePath = path.join(argv[0], reqPath);
+  const filePath = path.join(serveDir, reqPath);
 
   /* ===== Security: prevent traversal ===== */
-  if (!filePath.startsWith(argv[0])) {
+  if (!filePath.startsWith(serveDir)) {
     res.writeHead(403);
     return res.end("Forbidden");
   }
