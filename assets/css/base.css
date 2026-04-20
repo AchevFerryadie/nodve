@@ -1,0 +1,18 @@
+body {
+  background-color: #111;
+  color: #ddd;
+  font-family: monospace;
+  font-size: 20px;
+  line-height: 1.7;
+  padding: 2rem;
+}
+
+a {
+  color: #cfe16b;
+  text-decoration: underline;
+  text-decoration-color: #444;
+}
+a:hover {
+  color: #fff;
+  text-decoration-color: #888;
+}
