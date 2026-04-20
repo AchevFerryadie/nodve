@@ -75,7 +75,7 @@ function renderDirectoryIndex(dirPath, urlPath = "/") {
 <head>
 <meta charset="utf-8">
 <title>Index of ${urlPath}</title>
-<link rel="stylesheet" href="/__htmlserve__/dirlist.css">
+<link rel="stylesheet" href="/__htmlserve__/css/dirlist.css">
 </head>
 <body>
 <h1>Index of ${urlPath}</h1>
