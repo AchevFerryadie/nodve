@@ -4,7 +4,9 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import inj from "./injected.js";
 import parseArgs from "yargs-parser";
+import { load as domutils } from "cheerio";
 
 /* ========================
    Setup
@@ -23,18 +25,10 @@ const assetsDir = path.join(__dirname, "assets");
 const serveDir = argv._[0] || process.cwd();
 const PORT = argv._[1] || process.env.PORT || 8000;
 
-let bodyPrepend;
-const injectEruda = `
-  <script src="/__htmlserve__/js/eruda.js"></script>
-  <script>eruda.init()</script>
-`;
-
-if (argv.eruda) bodyPrepend += injectEruda;
-
 function inject(content) {
-  return content.toString()
-    .replace("<body>", `<body>${bodyPrepend}`)
-  ;
+  const $ = domutils(content);
+  if (argv.eruda) $("head").prepend(inj.eruda);
+  return $.html();
 }
 
 /* ========================
