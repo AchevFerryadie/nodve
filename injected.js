@@ -3,5 +3,5 @@ export default {
   <script src='/__htmlserve__/js/eruda.js'>
   </script><script>eruda.init()</script>
   `,
-  basecss: `<link rel="stylesheet" href="/__htmlserve__/css/base.css">`,
+  mycss: `<link rel="stylesheet" href="/__htmlserve__/css/my.css">`,
 }
