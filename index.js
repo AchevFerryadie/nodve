@@ -15,6 +15,7 @@ import { load as domutils } from "cheerio";
 const argv = parseArgs(process.argv.slice(2), {
   boolean: [
     "eruda",
+    "basecss",
   ],
 });
 
@@ -28,7 +29,7 @@ const PORT = argv._[1] || process.env.PORT || 8000;
 function inject(content) {
   const $ = domutils(content);
   if (argv.eruda) $("head").prepend(inj.eruda);
-  $("head").prepend(inj.basecss);
+  if (argv.basecss) $("head").prepend(inj.basecss);
   return $.html();
 }
 
