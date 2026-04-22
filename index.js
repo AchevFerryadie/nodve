@@ -27,10 +27,17 @@ const serveDir = argv._[0] || process.cwd();
 const PORT = argv._[1] || process.env.PORT || 8000;
 
 function inject(content) {
-  const $ = domutils(content);
-  if (argv.eruda) $("head").prepend(inj.eruda);
-  if (argv.mycss) $("head").prepend(inj.mycss);
-  return $.html();
+  if (
+    argv.eruda ||
+    argv.mycss
+  ) {
+    const $ = domutils(content);
+    if (argv.eruda) $("head").prepend(inj.eruda);
+    if (argv.mycss) $("head").prepend(inj.mycss);
+    return $.html();
+  } else {
+    return content;
+  }
 }
 
 /* ========================
