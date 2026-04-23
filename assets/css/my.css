@@ -4,7 +4,7 @@
 }
 body {
   padding: 1rem;
-  font-size: 20px;
+  font-size: 24px !important;
   line-height: 1.7;
 }
 svg {
