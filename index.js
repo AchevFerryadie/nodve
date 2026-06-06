@@ -123,10 +123,14 @@ const server = http.createServer((req, res) => {
 
   /* ===== Root route ===== */
   if (reqPath === "/") {
-    const indexPath = path.join(serveDir, "index.html");
+    const indexHtml = path.join(serveDir, "index.html");
+    const indexHtm = path.join(serveDir, "index.htm");
 
-    if (fs.existsSync(indexPath)) {
+    if (fs.existsSync(indexHtml)) {
       reqPath = "/index.html";
+    }
+    else if (fs.existsSync(indexHtm)) {
+      reqPath = "/index.htm";
     } else {
       const html = renderDirectoryIndex(serveDir, "/");
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
@@ -149,10 +153,15 @@ const server = http.createServer((req, res) => {
 
   /* ===== Directory handling ===== */
   if (fs.statSync(filePath).isDirectory()) {
-    const indexPath = path.join(filePath, "index.html");
+    const indexHtml = path.join(filePath, "index.html");
+    const indexHtm = path.join(filePath, "index.htm");
 
-    if (fs.existsSync(indexPath)) {
-      const html = inject(fs.readFileSync(indexPath, "utf8"));
+    if (fs.existsSync(indexHtml)) {
+      const html = inject(fs.readFileSync(indexHtml, "utf8"));
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      return res.end(html);
+    } else if (fs.existsSync(indexHtm)) {
+      const html = inject(fs.readFileSync(indexHtm, "utf8"));
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       return res.end(html);
     }
@@ -169,7 +178,7 @@ const server = http.createServer((req, res) => {
   const ext = path.extname(filePath);
   const contentType = MIME[ext] ?? "application/octet-stream";
 
-  if (ext === ".html") {
+  if (ext === ".html" || ext === ".htm") {
     const html = inject(fs.readFileSync(filePath, "utf8"));
     res.writeHead(200, { "Content-Type": contentType });
     return res.end(html);
