@@ -146,6 +146,16 @@ const server = http.createServer((req, res) => {
     return res.end("Forbidden");
   }
 
+  if (reqPath.endsWith("/*")) {
+    const html = renderDirectoryIndex(
+      filePath.replace(/\*$/, ""),
+      reqPath.replace(/\*$/, ""),
+    );
+
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    return res.end(html);
+  }
+
   if (!fs.existsSync(filePath)) {
     res.writeHead(404);
     return res.end("Not found");
