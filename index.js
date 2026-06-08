@@ -41,6 +41,7 @@ function inject(content) {
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
+  ".htm": "text/html; charset=utf-8",
   ".css":  "text/css; charset=utf-8",
   ".js":   "text/javascript; charset=utf-8",
   ".json": "application/json",
@@ -122,15 +123,18 @@ const server = http.createServer((req, res) => {
     const indexHtm = path.join(serveDir, "index.htm");
 
     if (fs.existsSync(indexHtml)) {
-      reqPath = "/index.html";
-    }
-    else if (fs.existsSync(indexHtm)) {
-      reqPath = "/index.htm";
-    } else {
-      const html = renderDirectoryIndex(serveDir, "/");
+      const html = inject(fs.readFileSync(indexHtml, "utf8"));
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       return res.end(html);
     }
+    if (fs.existsSync(indexHtm)) {
+      const html = inject(fs.readFileSync(indexHtm, "utf8"));
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      return res.end(html);
+    }
+    const html = renderDirectoryIndex(serveDir, "/");
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    return res.end(html);
   }
 
   const filePath = path.join(serveDir, reqPath);
@@ -165,7 +169,8 @@ const server = http.createServer((req, res) => {
       const html = inject(fs.readFileSync(indexHtml, "utf8"));
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       return res.end(html);
-    } else if (fs.existsSync(indexHtm)) {
+    }
+    if (fs.existsSync(indexHtm)) {
       const html = inject(fs.readFileSync(indexHtm, "utf8"));
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       return res.end(html);
