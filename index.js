@@ -6,7 +6,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import inj from "./injected.js";
 import parseArgs from "yargs-parser";
-import { load as domutils } from "cheerio";
 
 /* ========================
    Setup
@@ -27,17 +26,13 @@ const serveDir = argv._[0] || process.cwd();
 const PORT = argv._[1] || process.env.PORT || 8000;
 
 function inject(content) {
-  if (
-    argv.eruda ||
-    argv.mycss
-  ) {
-    const $ = domutils(content);
-    if (argv.eruda) $("head").prepend(inj.eruda);
-    if (argv.mycss) $("head").prepend(inj.mycss);
-    return $.html();
-  } else {
-    return content;
+  if (argv.eruda) {
+    content = content.replace("</head>", inj.eruda + "</head>");
   }
+  if (argv.mycss) {
+    content = content.replace("</head>", inj.mycss + "</head>");
+  }
+  return content;
 }
 
 /* ========================
