@@ -23,7 +23,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const assetsDir = path.join(__dirname, "assets");
-const serveDir = argv._[0] || process.cwd();
+const serveDir = (argv._[0] && argv._[0] !== ".") ?
+  argv._[0] : process.cwd();
 const PORT = argv._[1] || process.env.PORT || 8000;
 
 function inject(content) {
