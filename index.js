@@ -15,6 +15,7 @@ const argv = parseArgs(process.argv.slice(2), {
   boolean: [
     "eruda",
     "mycss",
+    "cf",
   ],
 });
 
@@ -31,6 +32,9 @@ function inject(content) {
   }
   if (argv.mycss) {
     content = content.replace("</head>", inj.mycss + "</head>");
+  }
+  if (argv.cf) {
+    content = content.replace("<head>", "<head>" + inj.cf);
   }
   return content;
 }
