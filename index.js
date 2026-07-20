@@ -47,6 +47,7 @@ function inject(content) {
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".htm": "text/html; charset=utf-8",
+  ".xhtml": "text/html; charset=utf-8",
   ".css":  "text/css; charset=utf-8",
   ".js":   "text/javascript; charset=utf-8",
   ".json": "application/json",
@@ -193,7 +194,7 @@ const server = http.createServer((req, res) => {
   const ext = path.extname(filePath);
   const contentType = MIME[ext] ?? "application/octet-stream";
 
-  if (ext === ".html" || ext === ".htm") {
+  if (ext === ".html" || ext === ".htm" || ext === ".xhtml") {
     const html = inject(fs.readFileSync(filePath, "utf8"));
     res.writeHead(200, { "Content-Type": contentType });
     return res.end(html);
